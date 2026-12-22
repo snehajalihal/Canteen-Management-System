@@ -1,32 +1,37 @@
-require('dotenv').config()
-var nodemailer = require('nodemailer');
-function sendEmail(to,otp) {
-    var transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-            user: 'bidmafia007@gmail.com',
-            pass: process.env.EMAILPASSWORD
-        }
-    });
-    // var cc = ["shekhjeel@gmail.com","shekhutsav1111@gmail.com"]
-    var str = "your otp = ";
-    var a =otp;
-    str+=a;
-    str += "\notp valid till 2min"
-    var mailOptions = {
-        from: 'bidmafia007@gmail.com',
-        to: to,
-        // cc:cc,
-        subject: 'Reset Password FoodZone!!',
-        text: str,
-        html:require('./otpEmailView')({otp:otp})
-    };
-    transporter.sendMail(mailOptions, function (error, info) {
-        if (error) {
-            console.log(error);
-        } else {
-            console.log('Email sent: ' + info.response);
-        }
-    });
+require('dotenv').config();
+
+const nodemailer = require('nodemailer');
+
+function sendEmail(to, otp) {
+  const sender = process.env.EMAILUSER;
+  const password = process.env.EMAILPASSWORD;
+
+  if (!sender || !password) {
+    console.error('Email configuration is missing. Set EMAILUSER and EMAILPASSWORD.');
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user: sender, pass: password }
+  });
+
+  const text = `Your OTP is ${otp}\nOTP valid till 2min`;
+  const mailOptions = {
+    from: sender,
+    to,
+    subject: 'Reset Password - FoodZone',
+    text,
+    html: require('./otpEmailView')({ otp })
+  };
+
+  transporter.sendMail(mailOptions, (error, info) => {
+    if (error) {
+      console.error('Unable to send OTP email:', error);
+    } else {
+      console.log('Email sent:', info.response);
+    }
+  });
 }
-module.exports = sendEmail
+
+module.exports = sendEmail;
