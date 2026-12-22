@@ -58,16 +58,10 @@ Canteen-Management-System/
 ├── frontend/
 │   └── canteen/
 │       ├── src/
-│       │   ├── app/
-│       │   │   ├── admin/
-│       │   │   ├── auth/
-│       │   │   ├── index/
-│       │   │   ├── services/
-│       │   │   └── user/
-│       │   └── assets/
 │       ├── angular.json
 │       └── package.json
 ├── .gitignore
+├── logo.png
 └── README.md
 ```
 
@@ -78,7 +72,7 @@ Canteen-Management-System/
 - MongoDB connection string
 - Angular CLI compatible with Angular 10
 - Google Cloud Storage credentials and bucket, if using image upload
-- SMTP/app-password configuration, if using OTP email
+- Gmail account with an app password, if using OTP email
 
 ### 1. Backend
 
@@ -87,17 +81,18 @@ cd backend
 npm install
 ```
 
-Create `backend/.env` using the variable names referenced by the backend:
+Create `backend/.env`:
 
 ```env
 URL=your_mongodb_connection_string
 SECRETKEY=replace_with_a_long_random_secret
-EMAILPASSWORD=your_email_app_password
+EMAILUSER=your_sender_gmail_address
+EMAILPASSWORD=your_gmail_app_password
 KEYFILE=path_to_google_cloud_service_account_json
 BUCKET=your_storage_bucket_name
 ```
 
-The email sender address is configured in `backend/mail/mail.js`; configure it with an email account you control before enabling OTP email.
+The `EMAILUSER` and `EMAILPASSWORD` values are used by the OTP email module. Set only the variables for services you configure. Never commit real credentials.
 
 Start the API server:
 
@@ -122,11 +117,10 @@ The Angular development server defaults to `http://localhost:4200/`.
 ## Security Notes
 
 - Never commit `.env` files, service-account JSON files, API keys, passwords or JWT secrets.
-- Replace the sample email sender configuration with an account you control.
+- Use your own MongoDB, email and Google Cloud credentials.
 - Restrict CORS to trusted frontend origins before production deployment.
 - Review authentication, file-upload validation and dependency versions before exposing the application publicly.
 
 ## Project Scope
 
-This repository contains the Angular frontend and Express/MongoDB backend source code. It excludes generated dependencies, legacy test scaffolding and project paperwork to keep the GitHub repository focused on the runnable application source.
-
+This repository contains the Angular frontend and Express/MongoDB backend source code. It excludes generated dependencies, legacy test scaffolding and project paperwork to keep the GitHub repository focused on the application source.
